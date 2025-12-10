@@ -1,0 +1,819 @@
+@charset "UTF-8";
+
+/* --- CSSリセットと基本設定 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    line-height: 1.8;
+    color: #333;
+    background-color: #f1f1f1;
+    /* 全体の背景色 */
+    letter-spacing: 0.05em;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+:root {
+    --accent-color: #7e5e4d;
+    /* あなたの指定した茶色系 */
+    /* ピンク系にする場合の例: --accent-color: #E85A71; */
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+/* --- 共通レイアウト --- */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 120px 0;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 60px;
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+}
+
+/* --- Header --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    position: sticky;
+    /* ヘッダーを固定するならsticky */
+    top: 0;
+    z-index: 100;
+    /* 他の要素より手前に表示 */
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    /* background-color: #fcfcfc; Heroの背景色 */
+}
+
+/* Hero背景のグラデーションオーバーレイ */
+
+
+.hero h1 {
+    font-size: 4.5rem;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #333;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+    /* テキストの折り返しを防ぐ */
+}
+
+/* H1内の各単語（span）の初期状態 */
+.hero h1 span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    margin-right: 15px;
+}
+
+/* JavaScriptで付与されるクラスのアニメーション */
+.hero h1 span.animated {
+    /* ここがJavaScriptと連動します */
+    animation: heroTextFadeIn 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
+.hero p.hero-subtext {
+    /* クラス名hero-subtextを使用 */
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    /* 最初は非表示 */
+    animation: fadeInUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.5s forwards;
+    /* H1アニメーション後 */
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background-color: var(--accent-color);
+    color: #fff;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    /* 最初は非表示 */
+    animation: fadeInUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2s forwards;
+    /* H1アニメーション後 */
+    background-color: var(--accent-color);
+    /* ボタンの色もアクセントカラーに */
+    box-shadow: 0 4px 10px rgba(126, 94, 77, 0.3);
+    /* ボタンの影の色も調整 */
+}
+
+.btn:hover {
+    color: #6a4c3f;
+    /* ホバー時の色を少し濃く */
+    opacity: 1;
+    /* 不透明度1に戻す */
+    box-shadow: 0 6px 15px rgba(126, 94, 77, 0.4);
+    background-color: white;
+    border: 1px solid #6a4c3f;
+
+}
+
+
+/* --- Works Section --- */
+#works {
+    background-color: #dbd5c9;
+    /* Worksセクションの背景色 */
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 50px;
+    padding-inline: 60px;
+}
+
+.work-item {
+    text-align: left;
+}
+
+.work-item a {
+    display: block;
+}
+
+.work-image {
+    width: 100%;
+    /* height: 300px; を削除 - aspect-ratioと重複 */
+    aspect-ratio: 16 / 9;
+    /* background-color: #e0e0e0; */
+    margin-bottom: 25px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    object-fit: cover;
+    /* 画像がwork-imageのサイズに収まるように */
+}
+
+.work-item:hover .work-image {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.work-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.work-item:hover h3 {
+    color: var(--accent-color);
+}
+
+.work-item p {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* --- Skill Section --- */
+#skill {
+    padding: 120px 0;
+}
+
+.skill-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 60px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.skill-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.skill-title img {
+    width: 40px;
+    height: 40px;
+}
+
+.skill-category {
+    text-align: left;
+    background-color: #f9f9f9;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.skill-category h3 {
+    font-size: 1.5rem;
+    /* margin-bottom: 20px; */
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.skill-category p {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.skill-category p.skill-tools {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #777;
+    margin-top: 25px;
+}
+
+/* --- About & Contact --- */
+#about .container {
+    /* aboutセクションのみcontainerの幅を調整する場合 */
+    max-width: 900px;
+}
+
+.about-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    /* 要素間の隙間 */
+}
+
+.about-text {
+    flex: 1;
+    /* 残りのスペースを均等に埋める */
+}
+
+.about-text a {
+    margin-top: 40px;
+}
+
+.name {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.about-img {
+    flex: 0 0 350px;
+    /* 固定幅を設定 (例:350px) */
+    max-width: 40%;
+    /* 最大幅も設定してレスポンシブに対応 */
+    text-align: center;
+}
+
+.about-img img {
+    width: 100%;
+    max-width: 300px;
+    /* 画像の最大幅 */
+    height: auto;
+    border-radius: 50%;
+    /* 丸い画像にするなら */
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    /* 正方形に */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+#contact {
+    background-color: #dbd5c9;
+    /* Contactセクションの背景色 */
+}
+
+.contact-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+}
+
+.contact-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    position: relative;
+}
+
+.contact-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.contact-link:hover::after {
+    width: 100%;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #dbd5c9;
+    text-align: center;
+    padding: 40px 0;
+    color: #999;
+    font-size: 0.8rem;
+}
+
+/* --- アニメーションキーフレームの定義 --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero H1テキストの単語ごとのアニメーション */
+@keyframes heroTextFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- jQueryで制御するフェードインの初期状態 --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* JavaScriptで`is-visible`クラスが付与された時の状態 */
+.fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- Work Detail Page Specific Styles (work-detail.html用) --- */
+#work-detail {
+    padding-top: 80px;
+}
+
+.back-to-works {
+    display: inline-block;
+    margin-bottom: 40px;
+    font-size: 1rem;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.back-to-works:hover {
+    color: var(--accent-color);
+}
+
+.work-title {
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.work-category {
+    font-size: 1.1rem;
+    color: #777;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.main-visual {
+    margin-bottom: 80px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.main-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.work-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.info-block {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.info-block h3 {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.info-block p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.work-section {
+    margin-bottom: 80px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.work-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.work-section p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #444;
+    margin-bottom: 25px;
+}
+
+.work-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.work-section ul li {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #444;
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.work-section ul li::before {
+    content: "✓";
+    color: var(--accent-color);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.concept-image {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.concept-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.live-site {
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 80px;
+}
+
+
+/* =========================================
+   About Detail Page Styles
+   ========================================= */
+
+/* --- Indexページのボタン追加用 --- */
+.view-more-btn {
+    margin-top: 30px;
+    background-color: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    box-shadow: none;
+}
+.view-more-btn:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(126, 94, 77, 0.3);
+}
+
+/* --- About Detail Page Layout --- */
+#about-detail-page .about-hero h2 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    /* white-space: 1;  */
+}
+
+.back-to-home {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #666;
+    position: relative;
+    z-index: 2;
+}
+.back-to-home:hover {
+    color: var(--accent-color);
+}
+
+.content-section {
+    padding-bottom: 80px;
+}
+
+.about-block {
+    margin-bottom: 100px;
+}
+.about-block h2 {
+    text-align: left;
+    margin-bottom: 40px;
+    font-size: 1.8rem;
+    border-left: 5px solid var(--accent-color);
+    padding-left: 20px;
+    line-height: 1.2;
+}
+
+/* --- Intro Section --- */
+.about-intro {
+    margin-bottom: 100px;
+}
+.intro-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    margin-bottom: 40px;
+}
+.intro-text h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    line-height: 1.4;
+    color: var(--accent-color);
+}
+.intro-text p {
+    font-size: 1.05rem;
+    line-height: 2;
+}
+
+/* --- Timeline Styles (Background) --- */
+.timeline {
+    border-left: 2px solid #e0e0e0;
+    padding-left: 30px;
+    position: relative;
+}
+.timeline-item {
+    margin-bottom: 40px;
+    position: relative;
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -36px; /* 線の位置に合わせて調整 */
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #fff; /* 白い枠で線を隠す */
+}
+.timeline .year {
+    display: inline-block;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+.timeline .desc {
+    font-size: 1rem;
+}
+
+/* --- Personal Block (画像とテキストの横並び) --- */
+.personal-block {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+.personal-text {
+    flex: 1;
+}
+.personal-image {
+    flex: 1;
+}
+.personal-image img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+}
+
+/* --- Values Block (3カラムグリッド) --- */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.value-item {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    text-align: center;
+    border-top: 3px solid var(--accent-color);
+}
+.value-item h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+.value-item p {
+    font-size: 0.95rem;
+}
+
+/* --- Contact CTA --- */
+.contact-cta {
+    text-align: center;
+    padding: 80px 0;
+    background-color: #dbd5c9; /* Worksセクションと同じ背景色 */
+    margin-bottom: -120px; /* sectionのpaddingを打ち消してフッターと繋げる */
+    padding-bottom: 120px;
+}
+.contact-cta p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+
+/* --- Responsive for About Detail --- */
+@media (max-width: 768px) {
+    #about-detail-page .about-hero h1 {
+        font-size: 2.5rem;
+    }
+    .about-block h2 {
+        font-size: 1.5rem;
+    }
+    .intro-text h3 {
+        font-size: 1.5rem;
+    }
+    .personal-block {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .personal-image {
+        order: -1; /* 画像を上に */
+    }
+    .contact-cta {
+        margin-bottom: -80px; /* モバイルのpaddingに合わせて調整 */
+        padding-bottom: 80px;
+    }
+}
+
+/* --- モバイル用レスポンシブ調整 --- */
+@media (max-width: 768px) {
+    section {
+        padding: 80px 0;
+    }
+
+    .hero {
+        height: auto;
+        padding: 120px 0 80px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        white-space: normal;
+        /* 折り返しを許可 */
+    }
+
+    header {
+        flex-direction: column;
+        padding: 20px 0;
+    }
+
+    nav ul {
+        margin-top: 20px;
+    }
+
+    nav ul li {
+        margin: 0 15px;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+        margin-bottom: 40px;
+    }
+
+#works {
+    padding-inline: 15px;
+}
+
+    .contact-link {
+        font-size: 1.2rem;
+    }
+
+    .skill-category {
+        padding: 30px;
+    }
+
+    /* Aboutセクションのモバイル対応 */
+    .about-content {
+        flex-direction: column;
+        /* 縦並びにする */
+        gap: 30px;
+    }
+
+    .about-text,
+    .about-img {
+        width: 100%;
+        max-width: none;
+        /* 最大幅を解除 */
+    }
+
+    .about-img img {
+        max-width: 200px;
+        /* モバイルでの画像の最大幅 */
+    }
+
+    .works-grid {
+        padding-inline: 0;
+        /* モバイルではWorksグリッドの左右パディングを削除 */
+    }
+}

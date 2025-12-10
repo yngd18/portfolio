@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Kanae Yanagida</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="container">
+        <div class="logo">Kanae Yanagida</div>
+        <nav>
+            <ul>
+                <li><a href="index.html#works">Works</a></li>
+                <li><a href="index.html#skill">Skill</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="about-detail-page">
+        <section class="hero container about-hero"
+            style="min-height: 400px; height: auto; padding-top: 150px; padding-bottom: 80px;">
+            <div class="hero-bg-overlay"></div>
+            <a href="index.html#about" class="back-to-home fade-in">← Homeに戻る</a>
+            <h2 class="fade-in">My Story & Background.</h2>
+            <p class="hero-subtext fade-in">私についての、もう少し詳しいお話。</p>
+        </section>
+
+        <section class="container content-section">
+
+            <div class="about-intro fade-in">
+                <div class="intro-text">
+                    <h3>「伝える」をデザインする、<br>看護師のWebクリエイター。</h3>
+                    <p>はじめまして。福岡を拠点に活動していKanaeと申します。<br>
+                        看護師としてのキャリアの中で培った「相手の想いを汲み取る力」と「安心感を伝えるコミュニケーション」を活かし、ただ綺麗なだけでなく、クライアント様の想いがユーザーに真っ直ぐ届くWebサイト制作を心がけています。
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-block fade-in">
+                <h2>Background</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="year">1993</span>
+                        <div class="desc">鹿児島県生まれ。</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="year">2014</span>
+                        <div class="desc">看護専門学校を卒業後、福岡県の総合病院に入職。看護師として様々な患者様と向き合う日々を送る。</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="year">2025</span>
+                        <div class="desc">情報発信やデザインの世界に興味を持ち、Web制作の学習を開始。オンラインスクールでデザインとコーディングの基礎を習得。</div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="year">Present</span>
+                        <div class="desc">看護師として働きながら、フリーランスのWebクリエイターとして副業を開始。ホームページ制作やLP制作を中心に活動中。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-block personal-block fade-in">
+                <div class="personal-text">
+                    <h2>Personal Info</h2>
+                    <p>休日はカフェ巡りをしてリフレッシュしたり、新しいデザインのインスピレーションを探しに出かけたりすることが好きです。また、アーティストのライブに行くなどして過ごしています。</p>
+                    <p>性格は、周りからは「穏やかで落ち着いている」「話しやすい」と言われることが多いです。丁寧なヒアリングと、安心してお任せいただけるコミュニケーションを大切にしています。</p>
+                </div>
+                <div class="personal-image">
+                    <img src="img/cafe.png" alt="趣味の写真">
+                </div>
+            </div>
+
+            <div class="about-block values-block fade-in">
+                <h2>Values</h2>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <h3>Empathy</h3>
+                        <p>共感を大切に。クライアント様とユーザー、双方の視点に立ち、想いを繋ぐ架け橋となるデザインを目指します。</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>Simplicity</h3>
+                        <p>本質を伝えるシンプルさ。情報過多な時代だからこそ、本当に伝えたいことが真っ直ぐ伝わる、洗練されたデザインを追求します。</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>Reliability</h3>
+                        <p>信頼関係を第一に。丁寧なコミュニケーションと誠実な対応で、安心してプロジェクトをお任せいただけるパートナーであり続けます。</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="contact-cta fade-in">
+            <p>制作のご依頼やご相談など、お気軽にお問い合わせください。</p>
+            <a href="index.html#contact" class="btn">Contactページへ</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer">
+            <p><small>&copy; 2025 Kanae Yanagida. All Rights Reserved.</small></p>
+        </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // このページ専用のスクリプト（必要であれば）
+        // Heroテキストのアニメーションを適用する場合
+        $(function () {
+            // script.jsのanimateHeroTextと同様の処理をここでも実行させる
+            // もしscript.jsが共通で読み込まれていて、.hero h1が存在すれば自動で動くはずですが、
+            // 動かない場合はここにも記述が必要です。（今回は動くと想定して省略）
+        });
+    </script>
+
+</body>
+
+</html>
